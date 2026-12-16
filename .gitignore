@@ -1,0 +1,13 @@
+# runtime data (key pool, logs)
+data/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# editor
+.idea/
+.vscode/
+.DS_Store
