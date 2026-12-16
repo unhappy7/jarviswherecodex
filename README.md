@@ -22,11 +22,16 @@ key rotation and a web UI to manage keys.
 
 ## Install
 
+**What you need first:** an account on [jarvisai.to](https://jarvisai.to) and at least one API key
+from its dashboard (`sk-...`). The proxy itself needs no account.
+
 ```bash
 git clone https://github.com/unhappy7/jarviswherecodex
 cd jarviswherecodex
 python3 jarvis_proxy.py            # http://127.0.0.1:8799
 ```
+
+Windows: use `python jarvis_proxy.py` (or `py -3 jarvis_proxy.py`).
 
 Python 3.10+ is enough; nothing to `pip install`.
 
@@ -34,6 +39,15 @@ Options:
 
 ```bash
 python3 jarvis_proxy.py --port 8799 --host 127.0.0.1 --db data/keys.sqlite3 --upstream https://jarvisai.to/v1
+```
+
+If the port is busy (`OSError: Address already in use`), pick another one, e.g. `--port 8800`,
+and use that port in every URL below.
+
+Keep it running in the background:
+
+```bash
+nohup python3 jarvis_proxy.py > proxy.log 2>&1 &
 ```
 
 ## Add keys

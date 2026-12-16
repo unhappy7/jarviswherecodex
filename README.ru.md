@@ -21,11 +21,16 @@
 
 ## Установка
 
+**Что нужно заранее:** аккаунт на [jarvisai.to](https://jarvisai.to) и хотя бы один API-ключ из его
+панели (`sk-...`). Самому прокси аккаунт не нужен.
+
 ```bash
 git clone https://github.com/unhappy7/jarviswherecodex
 cd jarviswherecodex
 python3 jarvis_proxy.py            # http://127.0.0.1:8799
 ```
+
+Windows: `python jarvis_proxy.py` (или `py -3 jarvis_proxy.py`).
 
 Достаточно Python 3.10+; `pip install` не нужен.
 
@@ -33,6 +38,15 @@ python3 jarvis_proxy.py            # http://127.0.0.1:8799
 
 ```bash
 python3 jarvis_proxy.py --port 8799 --host 127.0.0.1 --db data/keys.sqlite3 --upstream https://jarvisai.to/v1
+```
+
+Если порт занят (`OSError: Address already in use`), возьми другой, например `--port 8800`,
+и используй его во всех URL ниже.
+
+Держать в фоне:
+
+```bash
+nohup python3 jarvis_proxy.py > proxy.log 2>&1 &
 ```
 
 ## Добавить ключи
